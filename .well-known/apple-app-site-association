@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.app.dodgeiq"],
+        "appIDs": ["W6C7H8623M.app.dodgeiq"],
         "components": [
           { "/": "/challenge", "comment": "Duell-Links: https://dodgeiq.app/challenge?m=…&s=…&t=…" }
         ]
