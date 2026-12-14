@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.app.dodgeiq"],
+        "components": [
+          { "/": "/challenge", "comment": "Duell-Links: https://dodgeiq.app/challenge?m=…&s=…&t=…" }
+        ]
+      }
+    ]
+  }
+}

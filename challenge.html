@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duell – DodgeIQ</title>
+<meta name="description" content="Du wurdest zu einem DodgeIQ-Duell herausgefordert.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/" aria-label="DodgeIQ Startseite"><img src="/assets/logo.png" alt="DodgeIQ"></a>
+  <nav><a href="/support">Support</a></nav>
+</header>
+<section class="hero" style="padding-top:24px">
+  <p class="muted" id="who">Du wurdest herausgefordert</p>
+  <div class="score" id="score">–</div>
+  <p class="muted" id="mode"></p>
+  <p>Spiel exakt dieselbe Runde und schlag diese Zeit.</p>
+  <p>
+    <a class="btn" id="open" href="dodgeiq://">In DodgeIQ öffnen</a>
+  </p>
+  <p class="small muted">Noch keine App? Bald im App Store und bei Google Play.</p>
+  <p id="invalid" class="muted" hidden>Dieser Duell-Link ist unvollständig. Bitte lass ihn dir nochmal schicken.</p>
+</section>
+<footer>
+  <a href="/impressum">Impressum</a>
+  <a href="/datenschutz">Datenschutz</a>
+  <a href="/support">Support</a>
+  <a href="/konto-loeschen">Konto löschen</a>
+  <p>© 2026 DodgeIQ</p>
+</footer>
+</div>
+<script>
+(function () {
+  var MODES = { easy: 'Easy', classic: 'Classic', hard: 'Hard', extreme: 'Extreme', daily: 'Daily' };
+  var q = new URLSearchParams(location.search);
+  var m = q.get('m'), s = Number(q.get('s')), t = Number(q.get('t')), n = q.get('n');
+  var ok = MODES[m] && Number.isInteger(s) && s >= 0 && s <= 4294967295 &&
+           Number.isInteger(t) && t > 0 && t <= 3600000;
+  if (!ok) {
+    document.getElementById('invalid').hidden = false;
+    document.getElementById('open').setAttribute('aria-disabled', 'true');
+    return;
+  }
+  if (n && !/^[\p{L}\p{N}_. -]{1,16}$/u.test(n)) n = null;
+  document.getElementById('score').innerHTML =
+    (Math.floor(t / 10) / 100).toFixed(2) + '<small> s</small>';
+  document.getElementById('mode').textContent = 'Modus ' + MODES[m];
+  if (n) document.getElementById('who').textContent = n + ' fordert dich heraus';
+  document.getElementById('open').href = 'dodgeiq://challenge' + location.search;
+})();
+</script>
+</body>
+</html>
