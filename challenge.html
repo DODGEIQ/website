@@ -21,11 +21,11 @@
   <p class="muted" id="who">Du wurdest herausgefordert</p>
   <div class="score" id="score">–</div>
   <p class="muted" id="mode"></p>
-  <p>Spiel exakt dieselbe Runde und schlag diese Zeit.</p>
+  <p id="lead">Spiel exakt dieselbe Runde und schlag diese Zeit.</p>
   <p>
     <a class="btn" id="open" href="dodgeiq://">In DodgeIQ öffnen</a>
   </p>
-  <p class="small muted">Noch keine App? <a href="https://apps.apple.com/app/dodgeiq/id6847094370">Jetzt im App Store laden</a> · Google Play folgt bald.</p>
+  <p class="small muted"><span id="noapp">Noch keine App?</span> <a id="store" href="https://apps.apple.com/app/dodgeiq/id6847094370">Jetzt im App Store laden</a> <span id="gp">· Google Play folgt bald.</span></p>
   <p id="invalid" class="muted" hidden>Dieser Duell-Link ist unvollständig. Bitte lass ihn dir nochmal schicken.</p>
 </section>
 <footer>
@@ -38,6 +38,24 @@
 </div>
 <script>
 (function () {
+  var EN = false;
+  try {
+    var c = localStorage.getItem('lang');
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    EN = c === 'en' || (c !== 'de' && !/^de\b/i.test(l));
+  } catch (e) {}
+  function T(de, en) { return EN ? en : de; }
+  if (EN) {
+    document.documentElement.lang = 'en';
+    document.title = 'Duel – DodgeIQ';
+    document.getElementById('who').textContent = 'You have been challenged';
+    document.getElementById('lead').textContent = 'Play exactly the same round and beat this time.';
+    document.getElementById('open').textContent = 'Open in DodgeIQ';
+    document.getElementById('noapp').textContent = 'No app yet?';
+    document.getElementById('store').textContent = 'Download on the App Store';
+    document.getElementById('gp').textContent = '· Google Play coming soon.';
+    document.getElementById('invalid').textContent = 'This duel link is incomplete. Please ask for it again.';
+  }
   var MODES = { easy: 'Easy', classic: 'Classic', hard: 'Hard', extreme: 'Extreme', daily: 'Daily' };
   var q = new URLSearchParams(location.search);
   var m = q.get('m'), s = Number(q.get('s')), t = Number(q.get('t')), n = q.get('n');
@@ -51,8 +69,8 @@
   if (n && !/^[\p{L}\p{N}_. -]{1,16}$/u.test(n)) n = null;
   document.getElementById('score').innerHTML =
     (Math.floor(t / 10) / 100).toFixed(2) + '<small> s</small>';
-  document.getElementById('mode').textContent = 'Modus ' + MODES[m];
-  if (n) document.getElementById('who').textContent = n + ' fordert dich heraus';
+  document.getElementById('mode').textContent = T('Modus ', 'Mode ') + MODES[m];
+  if (n) document.getElementById('who').textContent = n + T(' fordert dich heraus', ' challenges you');
   document.getElementById('open').href = 'dodgeiq://challenge' + location.search;
 })();
 </script>

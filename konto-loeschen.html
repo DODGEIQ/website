@@ -9,12 +9,16 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="de" href="https://dodgeiq.app/konto-loeschen">
+<link rel="alternate" hreflang="en" href="https://dodgeiq.app/en/delete-account">
+<link rel="alternate" hreflang="x-default" href="https://dodgeiq.app/en/delete-account">
+<script>(function(){try{var c=localStorage.getItem('lang');if(c==='de')return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(c==='en'||!/^de\b/i.test(l))location.replace('/en/delete-account'+location.search+location.hash);}catch(e){}})();</script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a href="/" aria-label="DodgeIQ Startseite"><img src="/assets/logo.png" alt="DodgeIQ"></a>
-  <nav><a href="/support">Support</a></nav>
+  <nav><a href="/support">Support</a><a href="/en/delete-account" lang="en" hreflang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a></nav>
 </header>
 <h1>Konto löschen</h1>
 <p>Du kannst dein DodgeIQ-Online-Konto jederzeit selbst löschen.</p>
@@ -34,8 +38,6 @@
 <h2>Ohne App</h2>
 <p>Hast du die App nicht mehr? Schreib an <a href="mailto:dodgeiq@web.de?subject=Konto%20l%C3%B6schen">dodgeiq@web.de</a> mit deinem öffentlichen Namen. Wir löschen das Konto innerhalb von 30 Tagen und bestätigen es dir.</p>
 
-<h2 lang="en">Delete your account</h2>
-<p lang="en">Open DodgeIQ → Profile → Online → Delete online account. Your account, name, scores, run inputs, synced progress and messages are deleted from the server immediately. No app? Email <a href="mailto:dodgeiq@web.de">dodgeiq@web.de</a> with your public name and we delete it within 30 days.</p>
 <footer>
   <a href="/impressum">Impressum</a>
   <a href="/datenschutz">Datenschutz</a>

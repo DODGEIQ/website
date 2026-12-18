@@ -9,12 +9,16 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="de" href="https://dodgeiq.app/support">
+<link rel="alternate" hreflang="en" href="https://dodgeiq.app/en/support">
+<link rel="alternate" hreflang="x-default" href="https://dodgeiq.app/en/support">
+<script>(function(){try{var c=localStorage.getItem('lang');if(c==='de')return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(c==='en'||!/^de\b/i.test(l))location.replace('/en/support'+location.search+location.hash);}catch(e){}})();</script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a href="/" aria-label="DodgeIQ Startseite"><img src="/assets/logo.png" alt="DodgeIQ"></a>
-  <nav><a href="/support">Support</a></nav>
+  <nav><a href="/support">Support</a><a href="/en/support" lang="en" hreflang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a></nav>
 </header>
 <h1>Support</h1>
 <p>Fragen, Fehler oder Ideen? Schreib an <a href="mailto:dodgeiq@web.de?subject=DodgeIQ%20Support">dodgeiq@web.de</a>. Am besten mit Gerät, Systemversion und App-Version (steht im Profil).</p>
@@ -23,11 +27,9 @@
 <details><summary>Brauche ich ein Konto?</summary><p>Nein. Du kannst sofort spielen, alles bleibt auf deinem Gerät. Ein Online-Konto brauchst du nur für die globalen Bestenlisten.</p></details>
 <details><summary>Wie nehme ich meinen Fortschritt auf ein neues Gerät mit?</summary><p>Mach bei den Bestenlisten mit und verknüpfe dein Konto im Profil unter „Online“ mit einer Anmeldung. Auf dem neuen Gerät meldest du dich genauso an.</p></details>
 <details><summary>Wie funktioniert ein Duell?</summary><p>Nach einer Runde tippst du auf „Duell“ und teilst den Link. Wer ihn öffnet, spielt exakt dieselbe Runde und versucht deine Zeit zu schlagen. Duelle zählen nicht für die Bestenlisten.</p></details>
-<details><summary>Warum wurde meine Punktzahl nicht gewertet?</summary><p>Jede Online-Runde wird auf dem Server nachgespielt. Bricht die Verbindung ab oder passt das Ergebnis nicht exakt, wird sie nicht gewertet. Lokal bleibt dein Rekord trotzdem gespeichert.</p></details>
+<details><summary>Warum wurde meine Punktzahl nicht gewertet?</summary><p>Jede Online-Runde wird auf dem Server nachgespielt. Lässt sie sich nicht bestätigen, wird sie nicht gewertet. Offline gespielte Runden werden gesendet, sobald du wieder online bist (innerhalb von 24 Stunden). Lokal bleibt dein Rekord trotzdem gespeichert.</p></details>
 <details><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil → Online → Online-Konto löschen. Siehe <a href="/konto-loeschen">Konto löschen</a>.</p></details>
 
-<h2 lang="en">Support in English</h2>
-<p lang="en">Questions, bugs or ideas? Email <a href="mailto:dodgeiq@web.de?subject=DodgeIQ%20Support">dodgeiq@web.de</a>. To delete your online account, open the app and go to Profile → Online → Delete online account.</p>
 <footer>
   <a href="/impressum">Impressum</a>
   <a href="/datenschutz">Datenschutz</a>

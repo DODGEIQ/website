@@ -9,12 +9,16 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="de" href="https://dodgeiq.app/">
+<link rel="alternate" hreflang="en" href="https://dodgeiq.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://dodgeiq.app/en/">
+<script>(function(){try{var c=localStorage.getItem('lang');if(c==='de')return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(c==='en'||!/^de\b/i.test(l))location.replace('/en/'+location.search+location.hash);}catch(e){}})();</script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a href="/" aria-label="DodgeIQ Startseite"><img src="/assets/logo.png" alt="DodgeIQ"></a>
-  <nav><a href="/support">Support</a></nav>
+  <nav><a href="/support">Support</a><a href="/en/" lang="en" hreflang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">English</a></nav>
 </header>
 <section class="hero">
   <img class="logo" src="/assets/logo.png" alt="DodgeIQ">
@@ -29,14 +33,10 @@
 
 <section class="grid">
   <div class="card"><h3>Sofort spielen</h3><p class="small muted">Kein Konto, keine Wartezeit. Eine Runde dauert Sekunden, Rekorde bleiben auf deinem Gerät.</p></div>
-  <div class="card"><h3>Daily Challenge</h3><p class="small muted">Jeden Tag dieselbe Runde für alle. Wer kommt am weitesten?</p></div>
+  <div class="card"><h3>Daily Challenge</h3><p class="small muted">Jeden Tag eine neue Regel und dieselbe Runde für alle. Wer kommt am weitesten?</p></div>
   <div class="card"><h3>Duelle</h3><p class="small muted">Schick einen Link, und deine Freunde spielen exakt deine Runde nach.</p></div>
 </section>
 
-<section>
-  <h2 lang="en">In English</h2>
-  <p lang="en" class="muted">DodgeIQ is a minimalist reaction game: one dot, your finger, dodge as long as you can. Daily challenges, global leaderboards and duel links. Out now on the <a href="https://apps.apple.com/app/dodgeiq/id6847094370">App Store</a>, coming soon to Google Play. Questions? See <a href="/support">Support</a>.</p>
-</section>
 <footer>
   <a href="/impressum">Impressum</a>
   <a href="/datenschutz">Datenschutz</a>
